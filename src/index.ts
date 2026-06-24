@@ -80,6 +80,10 @@ function test() {
       steps++;
 
       candidates = filterWords(candidates, nextWord, feedback);
+
+      if (steps > turns) {
+        break;
+      }
     }
 
     if (steps <= turns) {
