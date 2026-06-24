@@ -73,7 +73,10 @@ function test() {
     const winPattern = "g".repeat(answer.length);
 
     while (feedback !== winPattern) {
-      const nextWord = calculateBestWordScore(words, candidates, false);
+      const nextWord =
+        steps === 0
+          ? "soare"
+          : calculateBestWordScore(words, candidates, false);
 
       feedback = guess(nextWord, answer);
 
