@@ -62,7 +62,7 @@ function test() {
 
   let data: { [key: string]: number } = { fail: 0 };
 
-  const turns = 8;
+  const turns = 6;
 
   for (let i = 0; i < iterations; i++) {
     process.stdout.write(
