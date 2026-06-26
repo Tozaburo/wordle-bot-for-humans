@@ -5,6 +5,7 @@ import * as readline from "node:readline";
 import { stdin as input, stdout as output } from "node:process";
 import { filterWords } from "./filterWords";
 import { calculateBestWordScore } from "./calculateBestWordScore";
+import { calculateKnown } from "./calculateKnown";
 
 const rl = readline.createInterface({ input, output });
 const words = [...validWords, ...answerWords].flat();
@@ -22,11 +23,12 @@ async function main() {
   let candidates = answerWords;
   let steps = 0;
   let feedback: string = "";
+  let known: { green: string[]; yellow: string[] } = { green: [], yellow: [] };
 
   while (feedback !== "ggggg") {
     console.log("\n---\n");
 
-    nextWord = calculateBestWordScore(words, candidates, true);
+    nextWord = calculateBestWordScore(words, candidates, true, known);
 
     console.log(`Next: ${nextWord}`);
 
@@ -50,6 +52,8 @@ async function main() {
     steps++;
 
     candidates = filterWords(candidates, nextWord, feedback);
+
+    known = calculateKnown({feedback, word: nextWord, known});
   }
 }
 

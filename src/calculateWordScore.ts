@@ -1,18 +1,22 @@
+import { calculateKnown } from "./calculateKnown";
 import { guess } from "./guess";
+import { knownToScore } from "./knownToScore";
 
-export function calculateWordScore(words: string[], word: string): number {
+export function calculateWordScore(
+  words: string[],
+  word: string,
+  known: { green: string[]; yellow: string[] },
+): number {
   let totalScore = 0;
 
   for (const answer of words) {
-    const result = guess(word, answer);
+    const feedback = guess(word, answer);
 
-    const splitted = result.split("");
+    const newKnown = calculateKnown({ feedback, word, known });
 
-    const score =
-      splitted.filter((item) => item === "g").length * 5 +
-      splitted.filter((item) => item === "y").length * 1;
+    const score = knownToScore(newKnown);
 
-    totalScore += score;
+    totalScore += score; 
   }
 
   return totalScore;

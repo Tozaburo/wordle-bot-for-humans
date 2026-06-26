@@ -4,13 +4,14 @@ export function calculateBestWordScore(
   words: string[],
   candidates: string[],
   showProgress: boolean = false,
+  known: { green: string[]; yellow: string[] } = { green: [], yellow: [] }
 ): string {
   let bestWord = "";
   let bestScore = -1;
 
   let i = 0;
   for (const word of words) {
-    const score = calculateWordScore(candidates, word);
+    const score = calculateWordScore(candidates, word, known);
 
     i++;
     if (showProgress) {
